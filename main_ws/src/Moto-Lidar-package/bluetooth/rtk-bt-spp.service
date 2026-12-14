@@ -1,0 +1,25 @@
+# Install as: /etc/systemd/system/rtk-bt-spp.service
+#
+# Bluetooth Serial Port listener for RTK corrections from the phone.
+# While the phone (Lefebure NTRIP Client) is connected, /dev/rfcomm0
+# exists; gps_publisher.py (bt_rtcm_source.py) reads RTCM from it.
+# "rfcomm watch" goes back to listening after every disconnect.
+
+[Unit]
+Description=RTK corrections from phone: Bluetooth SPP listener (/dev/rfcomm0)
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+Type=simple
+# Give bluetoothd a moment to bring the USB dongle up at boot.
+ExecStartPre=/bin/sleep 3
+ExecStartPre=-/bin/sh -c 'hciconfig hci0 up'
+# Register the Serial Port service on channel 1 (only once).
+ExecStartPre=/bin/sh -c 'sdptool browse local | grep -q "Serial Port" || sdptool add --channel=1 SP'
+ExecStart=/bin/sh -c 'exec rfcomm watch /dev/rfcomm0 1'
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

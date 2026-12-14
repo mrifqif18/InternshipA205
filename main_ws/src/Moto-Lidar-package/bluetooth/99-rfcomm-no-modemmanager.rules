@@ -1,0 +1,6 @@
+# Install as: /etc/udev/rules.d/99-rfcomm-no-modemmanager.rules
+#
+# Stop ModemManager from probing /dev/rfcomm* with AT commands, which
+# would garble the RTCM / GGA stream between phone and Jetson.
+# To undo: delete this file, then  sudo udevadm control --reload
+KERNEL=="rfcomm[0-9]*", ENV{ID_MM_DEVICE_IGNORE}="1"
