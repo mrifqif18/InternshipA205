@@ -176,6 +176,17 @@ except ImportError:
     NTRIP_USER = ""
     NTRIP_PASSWORD = ""
 
+# Caster address saved by the phone setup page (setup_portal/) overrides
+# the defaults above. Without those entries nothing changes.
+try:
+    import ntrip_secrets as _ntrip_secrets
+    NTRIP_HOST = getattr(_ntrip_secrets, "NTRIP_HOST", NTRIP_HOST)
+    NTRIP_PORT = int(getattr(_ntrip_secrets, "NTRIP_PORT", NTRIP_PORT))
+    NTRIP_MOUNTPOINT = getattr(_ntrip_secrets, "NTRIP_MOUNTPOINT", NTRIP_MOUNTPOINT)
+    del _ntrip_secrets
+except ImportError:
+    pass
+
 # Send the current position (GGA) to the caster this often (s).
 NTRIP_GGA_INTERVAL = 10.0
 

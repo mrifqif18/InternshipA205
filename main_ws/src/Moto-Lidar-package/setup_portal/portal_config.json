@@ -1,0 +1,11 @@
+{
+  "interface": "wlan0",
+  "ap_ssid": "Jetson-Setup",
+  "ap_password": "jetsonsetup",
+  "ap_channel": 6,
+  "portal_ip": "10.42.0.1",
+  "http_port": 80,
+  "connect_timeout_seconds": 45,
+  "auto_continue_seconds": 0,
+  "run_user": "ronny"
+}

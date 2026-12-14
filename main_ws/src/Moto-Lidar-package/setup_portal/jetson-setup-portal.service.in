@@ -1,0 +1,15 @@
+[Unit]
+Description=Jetson setup portal (Wi-Fi access point + phone page for NTRIP and Wi-Fi)
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u @PORTAL_DIR@/portal.py
+# Whatever happens, never leave wlan0 stuck in access point mode.
+ExecStopPost=-/usr/bin/nmcli connection down id jetson-setup-ap
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
